@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>احتفال بأحلى تلت سنين — Fares & Sondos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #1f0d18;
+      --bg-2: #3b1428;
+      --bg-3: #5c1d3b;
+      --card-bg: rgba(255, 248, 251, 0.94);
+      --card-border: rgba(255, 182, 213, 0.55);
+      --primary: #c9184a;
+      --primary-hover: #a4133c;
+      --accent: #ff758f;
+      --text-dark: #2b101d;
+      --text-muted: #6e4558;
+      --soft-pink: #ffe5ec;
+      --shadow: 0 24px 60px rgba(15, 4, 10, 0.45);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 117, 143, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(255, 179, 193, 0.22), transparent 50%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* قلوب متحركة في الخلفية */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 143, 163, 0.25);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(28px) rotate(22deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 28px;
+      backdrop-filter: blur(14px);
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--soft-pink);
+      color: var(--primary);
+      border: 1px solid rgba(201, 24, 74, 0.22);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 24px;
+      background: linear-gradient(135deg, var(--primary), #ff4d6d);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(201, 24, 74, 0.32);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #e01e37);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(201, 24, 74, 0.4);
+    }
+
+    /* شريط تقدم الكويز */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--soft-pink);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-title {
+      font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 15px 18px;
+      background: #ffffff;
+      border: 1.5px solid #f2cad7;
+      border-radius: 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #fff5f8;
+      transform: translateX(-4px);
+    }
+
+    .option-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+
+    .option-btn:hover .option-dot {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* شاشة ما بعد الكويز */
+    .center-box {
+      text-align: center;
+    }
+
+    .post-quiz-question {
+      font-size: clamp(1.45rem, 4vw, 1.9rem);
+      font-weight: 800;
+      margin: 12px 0 24px;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-choice {
+      padding: 15px 20px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .btn-yes {
+      background: #fff0f5;
+      color: var(--primary);
+      border: 2px solid #ffb3c6;
+    }
+
+    .btn-yes:hover {
+      background: #ffe0e9;
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, var(--primary), #ff4d6d);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.28);
+    }
+
+    .btn-no:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #e01e37);
+      transform: translateY(-2px);
+    }
+
+    .tease-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #fff0f4;
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .tease-note.visible {
+      display: block;
+    }
+
+    /* الرسالة النهائية */
+    .letter-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1.5px dashed #f3c2d2;
+      margin-bottom: 24px;
+    }
+
+    .letter-to {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .letter-meta {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .letter-meta .date-pill {
+      background: var(--soft-pink);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .happy-message-box {
+      background: linear-gradient(135deg, #fff2f6, #ffe5ee);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 26px rgba(201, 24, 74, 0.08);
+    }
+
+    .happy-message-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid #ffc2d1;
+    }
+
+    .happy-message-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 2;
+      color: var(--text-dark);
+      white-space: pre-line;
+    }
+
+    .video-card {
+      background: #fff7fa;
+      border: 1.5px solid #f4c7d6;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .video-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 380px;
+      border-radius: 14px;
+      background: #14050d;
+      outline: none;
+    }
+
+    .media-hint {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .signature {
+      text-align: left;
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 8px;
+    }
+
+    /* المودال Modal عند اختيار إجابة غير إجابة سندس */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 5, 13, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border: 2px solid #ffb3c6;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-message {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 480px) {
+      .screen {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+
+      .choice-row {
+        grid-template-columns: 1fr;
+      }
+
+      .happy-message-text {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- قلوب خفيفة في الخلفية -->
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="app-wrapper">
+    <!-- 1. شاشة البداية -->
+    <section id="welcomeScreen" class="screen active center-box">
+      <div class="badge">✨ احتفال بأحلى تلت سنين ✨</div>
+      <h1 class="hero-title">احلي مسا عليك يقلبي  <span class="hero-name">Fares</span> ❤️</h1>
+      <p class="hero-subtitle">
+        احتفال صغنن من قلبي لحبيب قلبي.
+   
+      </p>
+      <button type="button" class="btn btn-primary" id="startQuizBtn">
+         حل الكويز دا الاول كدا
+      </button>
+    </section>
+
+    <!-- 2. الكويز التفاعلي -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top">
+        <span class="step-text" id="stepText">السؤال 1 من 3</span>
+        <span class="step-text">ركزز هاا ركزز 😉</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-title" id="questionTitle"></h2>
+      <div class="options-list" id="optionsList"></div>
+    </section>
+
+    <!-- 3. شاشة ما بعد الكويز -->
+    <section id="postQuizScreen" class="screen center-box">
+      <div class="badge">🎉 خلص الكويز يحياتي!</div>
+      <h2 class="post-quiz-question">فاكر كدا خلصنا؟</h2>
+      <div class="choice-row">
+        <button type="button" class="btn btn-choice btn-yes" id="postYesBtn">آه</button>
+        <button type="button" class="btn btn-choice btn-no" id="postNoBtn">لأ</button>
+      </div>
+      <div class="tease-note" id="teaseNote">لا طبعاً</div>
+    </section>
+
+    <!-- 4. الرسالة النهائية -->
+    <section id="letterScreen" class="screen">
+      <header class="letter-header">
+        <div class="letter-to">Fares حبيبي</div>
+        <div class="letter-meta">
+          <span class="date-pill">16/5/2024</span>
+          <span>•</span>
+          <span>three years together</span>
+        </div>
+      </header>
+
+      <!-- Happy Message بعد الأسئلة وقبل الفيديو -->
+      <div class="happy-message-box">
+        <div class="happy-message-badge">💕 Happy Message 💕</div>
+        <p class="happy-message-text">مش مصدقة إننا كملنا ٣ سنين مع بعض.. الوقت جري بطريقة غريبة، وإنت لسه أكتر حد بيفرق معايا في اليوم كله. تلات سنين كاملين مستحملني فيهم ولسه مكمل؟ ده لوحده محتاج شهادة تقدير! 😂❤️ بس بجد، دول من أحلى وأصدق الحاجات اللي حصلتلي، وكل يوم عدى فيهم كان ليه طعم مختلف عشان إنت موجود.
+يمكن في الأول كان الموضوع مجرد بداية، بس دلوقتي إنت بقيت جزء مني ومن يومي ومن تفكيري. في التلات سنين دول عرفت يعني إيه حد يبقى فاهمني من غير ما أتكلم، عارف إمتى أكون مبسوطة وإمتى محتاجة اللي يطبطب عليا من غير ما أقول، وحد بيستحمل تقلباتي ووقتي الصعب قبل الحلو، وحد وجوده لوحده بيطمني وبيشيل عني كتير. كبرنا سوا، وعرفنا بعض أكتر، بحب طريقتك، وبحب إحساسي وأنا جنبك، وبحب إن مهما الدنيا لفت بينا ومهما ضغطت علينا، بفضل حاسة إننا دايماً بنرجع لبعض.
+بحبك يا فارس ومهما لفيت مش هلاقي حد زيك.. أنا بحبك مش بس عشان اللحظات الحلوة، أنا بحبك عشان إنت السند، والصحبة، والبيت اللي برجعله، والأمان، والاختيار اللي بختاره كل يوم من جديد مهما حصل. شكراً على كل مرة هونت فيها عليا، وعلى كل تفصيلة صغيرة عملتها عشان تفرحني، بحب وجودك في حياتي بكل تفاصيله.
+ربنا يخليك ليا ويخليني ليك ويبعد عننا أي حاجة وحشة، ويا رب دايماً مع بعض والسنين الجاية والعمر كله سوا بنفس القرب والمحبة دي. ربنا يخليك ليا في كل اللي جاي، وتفضل دايماً حبيبي اللي مفيش زيه، وكل سنة وانت منور حياتي.</p>
+      </div>
+
+      <!-- الفيديو بعد الـ Happy Message -->
+      <div class="video-card">
+        <div class="video-title">اسمع الأغنية دي ليك</div>
+        <video controls preload="metadata">
+          <source src="voice-note.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        <div class="media-hint">تأكد من وجود ملف الفيديو <strong>voice-note.mp4</strong> بجوار صفحة HTML (أو غيّر اسمه في الكود لاسم ملفك)</div>
+      </div>
+
+      <div class="signature">— من سندستك 💕</div>
+    </section>
+  </main>
+
+  <!-- Modal الإجابة غير الصحيحة -->
+  <div class="modal-backdrop" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+    <div class="modal-box">
+      <div class="modal-emoji">🚫</div>
+      <p class="modal-message" id="modalMsg">طب مفيش احتفال هاا</p>
+      <button type="button" class="btn btn-primary" id="retryBtn">الرجوع والاختيار تاني</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "بتحب ايه اكتر حاجة؟",
+        options: [
+          { text: "بيتزا سخنة وجبنة سايحة 🍕", isSondos: false },
+          { text: "برجر وبطاطس مقرمشة 🍔", isSondos: false },
+          { text: "بحب سندس حبيبتي 💕", isSondos: true },
+          { text: "أكلة بحرية أو شاورما 🌯", isSondos: false }
+        ]
+      },
+      {
+        question: "ايه هو ناديك المفضل اللي بتشجعه؟",
+        options: [
+          { text: "الأهلي 🔴", isSondos: false },
+          { text: "الزمالك ⚪", isSondos: false },
+          { text: "ريال مدريد أو برشلونة ⚽", isSondos: false },
+          { text: "مبحبش قد سندس ❤️", isSondos: true }
+        ]
+      },
+      {
+        question: "لو نفسك تسافر مكان هتسافر فين؟",
+        options: [
+          { text: "باريس أو لندن ✈️", isSondos: false },
+          { text: "المالديف وشواطئ البحر 🏝️", isSondos: false },
+          { text: "دبي أو إسطنبول 🏙️", isSondos: false },
+          { text: "أفضل مع سندس حبيبتي 💕", isSondos: true }
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const postQuizScreen = document.getElementById("postQuizScreen");
+    const letterScreen = document.getElementById("letterScreen");
+
+    const startQuizBtn = document.getElementById("startQuizBtn");
+    const stepText = document.getElementById("stepText");
+    const progressFill = document.getElementById("progressFill");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsList = document.getElementById("optionsList");
+
+    const wrongModal = document.getElementById("wrongModal");
+    const retryBtn = document.getElementById("retryBtn");
+
+    const postYesBtn = document.getElementById("postYesBtn");
+    const postNoBtn = document.getElementById("postNoBtn");
+    const teaseNote = document.getElementById("teaseNote");
+
+    function showScreen(targetScreen) {
+      [welcomeScreen, quizScreen, postQuizScreen, letterScreen].forEach((screen) => {
+        screen.classList.remove("active");
+      });
+      targetScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion(index) {
+      const q = questions[index];
+      currentQuestionIndex = index;
+
+      stepText.textContent = `السؤال ${index + 1} من ${questions.length}`;
+      progressFill.style.width = `${((index + 1) / questions.length) * 100}%`;
+      questionTitle.textContent = q.question;
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.text;
+
+        const dotSpan = document.createElement("span");
+        dotSpan.className = "option-dot";
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(dotSpan);
+
+        btn.addEventListener("click", () => {
+          if (opt.isSondos) {
+            if (currentQuestionIndex < questions.length - 1) {
+              renderQuestion(currentQuestionIndex + 1);
+            } else {
+              teaseNote.classList.remove("visible");
+              showScreen(postQuizScreen);
+            }
+          } else {
+            wrongModal.classList.add("active");
+          }
+        });
+
+        optionsList.appendChild(btn);
+      });
+    }
+
+    startQuizBtn.addEventListener("click", () => {
+      renderQuestion(0);
+      showScreen(quizScreen);
+    });
+
+    retryBtn.addEventListener("click", () => {
+      wrongModal.classList.remove("active");
+    });
+
+    wrongModal.addEventListener("click", (e) => {
+      if (e.target === wrongModal) {
+        wrongModal.classList.remove("active");
+      }
+    });
+
+    postYesBtn.addEventListener("click", () => {
+      teaseNote.textContent = " مخلصناش لا طبعاً";
+      teaseNote.classList.add("visible");
+    });
+
+    postNoBtn.addEventListener("click", () => {
+      showScreen(letterScreen);
+    });
+
+    // توليد قلوب خفيفة في الخلفية
+    (function createFloatingHearts() {
+      const heartsLayer = document.getElementById("heartsLayer");
+      const symbols = ["💕", "❤️", "💗"];
+      const count = 16;
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[i % symbols.length];
+        heart.style.left = `${(i * 6.5) % 96}%`;
+        heart.style.fontSize = `${14 + (i % 4) * 5}px`;
+        heart.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+        heart.style.animationDelay = `${-(i * 1.4)}s`;
+        heartsLayer.appendChild(heart);
+      }
+    })();
+  </script>
+</body>
+</html>
